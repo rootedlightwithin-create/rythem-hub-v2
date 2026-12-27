@@ -64,7 +64,7 @@ button,input,select,textarea{font:inherit}
 .door-pill{margin-top:auto;padding-top:10px;font-size:.82rem;font-weight:800;display:inline-flex;align-items:center;gap:6px}
 
 /* Active Stage Workspace */
-.stage-room{background:var(--white);border:1.5px solid var(--line);border-radius:28px;padding:34px;margin:24px 0 48px;box-shadow:0 14px 36px rgba(38,51,74,.06)}
+#stageRoom{display:none}#podcast,#journal,#toolkits{display:none}#podcast.is-open,#journal.is-open,#toolkits.is-open{display:block}#stageRoom.is-open{display:block}.stage-room{background:var(--white);border:1.5px solid var(--line);border-radius:28px;padding:34px;margin:24px 0 48px;box-shadow:0 14px 36px rgba(38,51,74,.06)}
 .stage-room.room-1{border-top:8px solid #ed9a52}
 .stage-room.room-2{border-top:8px solid #9d84bd}
 .stage-room.room-3{border-top:8px solid #76a382}
@@ -137,9 +137,10 @@ button,input,select,textarea{font:inherit}
  <a class="logo" href="#home" aria-label="Rythem Hub home">rythem<span>.</span></a>
  <div class="navlinks" id="navlinks">
  <a href="#doors">Your Stage</a>
- <a href="#journal">Weekly Journal</a>
+      <a href="#podcast" onclick="openSection('podcast')">Podcast</a>
+ <a href="#journal" onclick="openSection('journal')">Weekly Journal</a>
       <a href="community.html">Community</a>
- <a href="#toolkits">Toolkits & Pass</a>
+ <a href="#toolkits" onclick="openSection('toolkits')">Toolkits & Pass</a>
  <a class="nav-cta" href="app.html">Open Rythem App ↗</a>
  </div>
  <button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks">Menu ☰</button>
@@ -170,7 +171,7 @@ button,input,select,textarea{font:inherit}
  <p style="colour:var(--muted);max-width:620px;margin:0">Tap the door that fits your current season. The space below updates to show only the UK tool, podcast episodes, and app workflow built for where you stand today.</p>
 
  <div class="doors-grid" role="tablist" aria-label="Business journey stages">
- <button type="button" class="door-btn d1 active" onclick="selectStage(1)" id="doorBtn1">
+ <button type="button" class="door-btn d1" onclick="selectStage(1)" id="doorBtn1">
  <span class="door-step">● Door 01 · Thinking of Starting</span>
  <h3>Ideas in the clouds, ready for tiny first steps</h3>
  <p>No experience yet, overwhelmed on where to begin, or looking for UK neurodivergent grant and Access to Work support.</p>
@@ -193,9 +194,10 @@ button,input,select,textarea{font:inherit}
  </div>
 
  <!-- ACTIVE STAGE ROOM -->
- <div class="stage-room room-1" id="stageRoom">
+
+    <div class="stage-room room-1" id="stageRoom" style="display:none">
  <!-- STAGE 1 CONTENT -->
- <div id="stageContent1">
+ <div id="stageContent1" style="display:none">
  <div class="eyebrow">● Door 01 Active · Thinking of Starting</div>
  <h2 style="font:2.2rem/1.1 var(--serif);margin:6px 0">Start gently with UK support & micro steps</h2>
  <div class="room-grid">
@@ -455,7 +457,7 @@ button,input,select,textarea{font:inherit}
  <span class="eyebrow">Ready Made Pacing Templates</span>
  <h4>Cloud to Ground Starter Toolkits</h4>
  <p>Printable & interactive energy pacing sheets and pricing planners waiting inside our Gentle Membership and Founding Bundle.</p>
- <a class="btn warm" href="#toolkits" style="padding:9px 15px;font-size:.85rem">Explore Starter Toolkits ↓</a>
+ <a class="btn warm" href="#toolkits" onclick="openSection('toolkits')" style="padding:9px 15px;font-size:.85rem">Explore Starter Toolkits ↓</a>
  </div>
  </div>
  </div>
@@ -779,9 +781,9 @@ button,input,select,textarea{font:inherit}
  </div>
  <div class="footlinks">
  <a href="#doors">Your Stage</a>
- <a href="#journal">Weekly Journal</a>
+ <a href="#journal" onclick="openSection('journal')">Weekly Journal</a>
       <a href="community.html">Community</a>
- <a href="#toolkits">Toolkits & Pass</a>
+ <a href="#toolkits" onclick="openSection('toolkits')">Toolkits & Pass</a>
  <a href="app.html">Rythem App</a>
  </div>
  </div>
@@ -796,15 +798,49 @@ if (menu && nav) {
   });
 }
 
+let currentOpenStage = null;
 function selectStage(num) {
+  const room = document.getElementById('stageRoom');
+  if (currentOpenStage === num) {
+    currentOpenStage = null;
+    [1, 2, 3].forEach(n => {
+      const btn = document.getElementById('doorBtn' + n);
+      const panel = document.getElementById('stageContent' + n);
+      if (btn) btn.classList.remove('active');
+      if (panel) panel.style.display = 'none';
+    });
+    if (room) { room.classList.remove('is-open'); room.style.display = 'none'; }
+    return;
+  }
+  currentOpenStage = num;
+  if (room) {
+    room.className = 'stage-room room-' + num + ' is-open';
+    room.style.display = 'block';
+  }
   [1, 2, 3].forEach(n => {
     const btn = document.getElementById('doorBtn' + n);
     const panel = document.getElementById('stageContent' + n);
     if (btn) btn.classList.toggle('active', n === num);
     if (panel) panel.style.display = (n === num) ? 'block' : 'none';
   });
-  const room = document.getElementById('stageRoom');
-  if (room) room.className = 'stage-room room-' + num;
+  if (room) room.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function openSection(id) {
+  ['podcast', 'journal', 'toolkits'].forEach(secId => {
+    const el = document.getElementById(secId);
+    if (el) {
+      if (secId === id) {
+        el.classList.add('is-open');
+        el.style.display = 'block';
+      } else {
+        el.classList.remove('is-open');
+        el.style.display = 'none';
+      }
+    }
+  });
+  const target = document.getElementById(id);
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function toggleGuide(id) {
