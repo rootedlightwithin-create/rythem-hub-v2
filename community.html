@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6efe3">
+<meta name="description" content="Rythem Hub Community Lounge: A calm, low pressure space for UK neurodivergent founders, creatives, and sole traders to share wins, ask questions, and connect.">
+<title>Community Lounge | Rythem Hub</title>
+<style>
+:root{
+  --paper:#f6efe3;--ink:#26334a;--muted:#586375;--orange:#ed9a52;--lav:#c7b2df;
+  --sage:#a9c9b2;--white:#fffdf9;--line:#ded5c8;
+  --serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+.wrap{width:min(1040px,calc(100% - 40px));margin:auto}
+.topline{font-size:.73rem;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:10px;background:#26334a;color:#ffffff}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line);gap:18px;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:-.08em;font-size:2rem;text-decoration:none}
+.logo span{color:#d47b39}
+.navlinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.navlinks a{text-decoration:none;font-size:.9rem;font-weight:700}
+.nav-cta{background:#26334a !important;color:#ffffff !important;padding:9px 16px;border-radius:999px;font-size:.85rem}
+.eyebrow{font-size:.73rem;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:#98613b}
+.hero{padding:44px 0 28px}
+.hero h1{font:clamp(2.4rem,5vw,4rem)/1.05 var(--serif);letter-spacing:-.04em;margin:12px 0 14px}
+.hero p{max-width:640px;color:#455163;font-size:1.05rem;margin:0}
+
+.controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:24px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.pill-btn{padding:8px 15px;border-radius:999px;border:1.5px solid #26334a;background:#fffdf9;color:#26334a;font-weight:700;font-size:.85rem;cursor:pointer}
+.pill-btn.active{background:#26334a;color:#ffffff}
+.btn-warm{padding:11px 18px;border-radius:999px;border:1.5px solid #ed9a52;background:#ed9a52;color:#26334a;font-weight:800;font-size:.9rem;cursor:pointer}
+
+.composer{background:#fffdf9;border:1.5px solid var(--line);border-radius:22px;padding:24px;margin-bottom:24px;display:none;box-shadow:0 12px 28px rgba(38,51,74,.06)}
+.composer.open{display:block}
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid #cfc4b6;background:#fff}
+
+.thread-list{display:grid;gap:18px;margin-bottom:48px}
+.thread{background:#fffdf9;border:1.5px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 8px 22px rgba(38,51,74,.04)}
+.thread-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.stage-badge{font-size:.73rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+.b-start{background:#f7e8d8;color:#98613b}
+.b-mid{background:#eee7f5;color:#6c587c}
+.b-ref{background:#e7efe7;color:#4a6b52}
+.thread h2{font:1.5rem/1.2 var(--serif);margin:6px 0 8px}
+.thread-body{color:#3d4859;margin:0 0 14px;font-size:.97rem}
+.author{font-size:.83rem;color:var(--muted);font-weight:700}
+
+.replies{border-top:1px dashed #dcd2c4;margin-top:14px;padding-top:14px;display:grid;gap:10px}
+.reply{background:#f6efe3;border-radius:14px;padding:13px 16px;font-size:.92rem}
+.reply-head{display:flex;justify-content:space-between;font-size:.8rem;font-weight:800;color:#586375;margin-bottom:4px}
+.reply-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.reply-form input{flex:1;min-width:180px;padding:9px 12px;border-radius:999px;border:1.5px solid #cfc4b6;background:#fffdf9;font-size:.88rem}
+.reply-form button{padding:9px 16px;border-radius:999px;border:1.5px solid #26334a;background:#26334a;color:#ffffff;font-weight:700;font-size:.84rem;cursor:pointer}
+
+.footer{background:#26334a;color:#ffffff;padding:40px 0;margin-top:56px}
+.footer-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.footer p{color:#c7cfdd;max-width:460px}
+</style>
+</head>
+<body>
+<div class="topline">Quiet Community Lounge · Kindness, Curiosity and Real Life Pacing</div>
+<header class="wrap">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="logo" href="index.html">rythem<span>.</span></a>
+    <div class="navlinks">
+      <a href="index.html#doors">Your Stage</a>
+      <a href="index.html#journal">Weekly Journal</a>
+      <a href="community.html" style="text-decoration:underline;text-underline-offset:5px">Community</a>
+      <a href="index.html#toolkits">Toolkits and Pass</a>
+      <a class="nav-cta" href="app.html">Open Rythem App ↗</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">A Gentle Gathering Space · Zero Hustle Noise</div>
+    <h1>The Rythem Community Lounge</h1>
+    <p>Pull up a chair. Share what you are quietly building, ask a UK business question without feeling judged, or leave a kind note for someone navigating the same season.</p>
+  </section>
+
+  <div class="controls">
+    <div class="filters" role="tablist" aria-label="Filter discussions">
+      <button type="button" class="pill-btn active" onclick="filterThreads('all', this)">All Conversations</button>
+      <button type="button" class="pill-btn" onclick="filterThreads('start', this)">● Door 01 · Starting</button>
+      <button type="button" class="pill-btn" onclick="filterThreads('mid', this)">◆ Door 02 · Messy Middle</button>
+      <button type="button" class="pill-btn" onclick="filterThreads('ref', this)">▲ Door 03 · Reflecting</button>
+    </div>
+    <button type="button" class="btn-warm" onclick="toggleComposer()">+ Start a Gentle Thread</button>
+  </div>
+
+  <div class="composer" id="threadComposer">
+    <h3 style="font:1.45rem var(--serif);margin:0 0 12px">Start a New Conversation</h3>
+    <div class="field">
+      <label for="tName">Your first name or nickname</label>
+      <input type="text" id="tName" placeholder="e.g. Maya from Bristol">
+    </div>
+    <div class="field">
+      <label for="tStage">Which stage does this fit best?</label>
+      <select id="tStage">
+        <option value="start">Door 01 · Thinking of Starting</option>
+        <option value="mid">Door 02 · Started, Unsure If Doing It Right</option>
+        <option value="ref">Door 03 · Established, Reflecting on Next</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="tTitle">Topic headline</label>
+      <input type="text" id="tTitle" placeholder="e.g. Nervous about setting up my first Payhip product">
+    </div>
+    <div class="field">
+      <label for="tBody">What is on your mind?</label>
+      <textarea id="tBody" rows="3" placeholder="Share a question, a small win, or a gentle reflection..."></textarea>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button type="button" class="pill-btn active" onclick="addNewThread()">Post to Lounge</button>
+      <button type="button" class="pill-btn" onclick="toggleComposer()">Cancel</button>
+    </div>
+  </div>
+
+  <section class="thread-list" id="threadList" aria-label="Community discussions"></section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="logo" href="index.html">rythem<span style="color:#ed9a52">.</span></a>
+      <p>Big ideas. Real life. Your rhythm.<br>A calm UK hub for neurodivergent founders, creatives, and thoughtful builders.</p>
+      <small>© <span id="year"></span> Rythem Hub · Built to grow thoughtfully.</small>
+    </div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+      <a href="index.html">Home</a>
+      <a href="community.html">Community</a>
+      <a href="app.html">Rythem App</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const STORAGE_KEY = 'rythemCommunityThreadsV1';
+
+const SEED_THREADS = [
+  {
+    id: 't1',
+    stage: 'start',
+    author: 'Hannah, Leeds',
+    time: '2 days ago',
+    title: 'Finally applied for UK Access to Work as a newly self employed illustrator',
+    body: 'I put off registering as a sole trader for eight months because admin and invoicing with dyslexia felt impossible. Used the Door 01 checklist here, opened a separate Monzo pot, and submitted my Access to Work form for support software and a few hours of admin help. Posting this in case anyone else is sitting on the edge!',
+    replies: [
+      { author: 'Callum, Glasgow', time: '2 days ago', text: 'Huge well done Hannah! That first step is always the heaviest. Keeping a simple folder of dated receipts from day one made my renewal so much calmer.' },
+      { author: 'Rythem Hub Host', time: '1 day ago', text: 'Celebrating this quiet milestone with you! While you wait for your assessment, keep your daily goals gentle and small.' }
+    ]
+  },
+  {
+    id: 't2',
+    stage: 'mid',
+    author: 'Tariq, Birmingham',
+    time: '4 days ago',
+    title: 'How do you handle client deadlines when a flare up hits mid week?',
+    body: 'I am six months into freelance web work and had two complete brain fog days on Wednesday and Thursday. Used the Door 02 rate calculator and realised I was pricing as if I never get tired. How do you word boundary emails without over apologising?',
+    replies: [
+      { author: 'Sophie, Brighton', time: '3 days ago', text: 'I switched to building a 48 hour buffer into every timeline automatically. If I need a rest day, I just send a short note saying: Quick update, I am polishing the final details and will send everything across on Friday morning. Clients love the clarity!' },
+      { author: 'Devon, Manchester', time: '2 days ago', text: 'The zero shame timer in the Rythem App helped me realise that even 20 minutes of gentle tidy up counts on low energy days.' }
+    ]
+  },
+  {
+    id: 't3',
+    stage: 'start',
+    author: 'Priya, South London',
+    time: '5 days ago',
+    title: 'Selling both at local weekend craft markets and online: SumUp vs Square?',
+    body: 'Planning my first table at a local community market next month alongside my Payhip shop. Has anyone used SumUp or Square for in person tap payments, and did the market organisers ask for Public Liability Insurance?',
+    replies: [
+      { author: 'Ben, Sheffield', time: '4 days ago', text: 'Yes, almost every UK market asks for Public Liability Insurance before confirming your stall, usually £5m cover which is very affordable annually for crafters. I use SumUp Air and it connects to my phone in seconds.' },
+      { author: 'Miriam, Cardiff', time: '3 days ago', text: 'Tip for market day: print a small QR code card linking to your online shop so people who stop to chat can order prints later when they get home!' }
+    ]
+  },
+  {
+    id: 't4',
+    stage: 'ref',
+    author: 'Claire, Edinburgh',
+    time: '6 days ago',
+    title: 'Protected my first Friday CEO Hour and realised I was answering the same 5 emails',
+    body: 'Blocked out Friday morning using the CEO Hour border in the app with zero client work allowed. Noticed I spend three hours a week answering the exact same beginner questions, so I am turning them into a £14 printable workbook instead of taking more 1 to 1 calls.',
+    replies: [
+      { author: 'Owen, Bristol', time: '5 days ago', text: 'That is such a smart shift. Turning repeated questions into a calm digital guide gave me my Wednesday afternoons back.' }
+    ]
+  }
+];
+
+function loadThreads() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    return Array.isArray(saved) && saved.length ? saved : SEED_THREADS;
+  } catch {
+    return SEED_THREADS;
+  }
+}
+
+function saveThreads(list) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+
+let activeFilter = 'all';
+
+function stageMeta(code) {
+  if (code === 'mid') return { label: '◆ Door 02 · Messy Middle', cls: 'b-mid' };
+  if (code === 'ref') return { label: '▲ Door 03 · Reflecting', cls: 'b-ref' };
+  return { label: '● Door 01 · Starting', cls: 'b-start' };
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+function renderThreads() {
+  const list = loadThreads().filter(t => activeFilter === 'all' || t.stage === activeFilter);
+  const host = document.getElementById('threadList');
+  host.innerHTML = list.map(t => {
+    const meta = stageMeta(t.stage);
+    const repliesHtml = (t.replies || []).map(r => `
+      <div class="reply">
+        <div class="reply-head"><span>${escapeHtml(r.author)}</span><span>${escapeHtml(r.time)}</span></div>
+        <div>${escapeHtml(r.text)}</div>
+      </div>
+    `).join('');
+    return `
+      <article class="thread">
+        <div class="thread-meta">
+          <span class="stage-badge ${meta.cls}">${meta.label}</span>
+          <span class="author">${escapeHtml(t.author)} · ${escapeHtml(t.time)}</span>
+        </div>
+        <h2>${escapeHtml(t.title)}</h2>
+        <p class="thread-body">${escapeHtml(t.body)}</p>
+        <div class="replies">${repliesHtml}</div>
+        <div class="reply-form">
+          <input type="text" id="rName_${t.id}" placeholder="Your name" style="max-width:160px">
+          <input type="text" id="rText_${t.id}" placeholder="Add a kind, helpful reply...">
+          <button type="button" onclick="addReply('${t.id}')">Reply</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function filterThreads(stage, btn) {
+  activeFilter = stage;
+  document.querySelectorAll('.filters .pill-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderThreads();
+}
+
+function toggleComposer() {
+  document.getElementById('threadComposer').classList.toggle('open');
+}
+
+function addNewThread() {
+  const author = document.getElementById('tName').value.trim() || 'Community Member';
+  const stage = document.getElementById('tStage').value;
+  const title = document.getElementById('tTitle').value.trim();
+  const body = document.getElementById('tBody').value.trim();
+  if (!title || !body) {
+    alert('Please add a topic headline and a few words before posting.');
+    return;
+  }
+  const list = loadThreads();
+  list.unshift({
+    id: 't_' + Date.now(),
+    stage,
+    author,
+    time: 'Just now',
+    title,
+    body,
+    replies: []
+  });
+  saveThreads(list);
+  document.getElementById('tTitle').value = '';
+  document.getElementById('tBody').value = '';
+  toggleComposer();
+  renderThreads();
+}
+
+function addReply(id) {
+  const nameEl = document.getElementById('rName_' + id);
+  const textEl = document.getElementById('rText_' + id);
+  const author = (nameEl && nameEl.value.trim()) || 'Community Friend';
+  const text = textEl ? textEl.value.trim() : '';
+  if (!text) return;
+  const list = loadThreads();
+  const target = list.find(t => t.id === id);
+  if (target) {
+    target.replies = target.replies || [];
+    target.replies.push({ author, time: 'Just now', text });
+    saveThreads(list);
+    renderThreads();
+  }
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+renderThreads();
+</script>
+</body>
+</html>
