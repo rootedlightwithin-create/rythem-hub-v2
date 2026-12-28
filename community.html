@@ -307,5 +307,19 @@ function addReply(id) {
 document.getElementById('year').textContent = new Date().getFullYear();
 renderThreads();
 </script>
+<script data-goatcounter="https://rythemhub.goatcounter.com/count" async src="zgo.at"></script>
+<script>
+document.addEventListener("click", function(e) {
+  var el = e.target.closest("button, a, summary");
+  if (!el || !window.goatcounter || !window.goatcounter.count) return;
+  var label = (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 48);
+  if (!label) return;
+  window.goatcounter.count({
+    path: "/click/" + label.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    title: "Click: " + label,
+    event: true
+  });
+});
+</script>
 </body>
 </html>
