@@ -131,14 +131,15 @@ button,input,select,textarea{font:inherit}
 </style>
 </head>
 <body>
-<div class="topline">Curiosity, without the pressure · UK Business, Pacing & Daily Sanctuary</div>
+<div class="topline">Curiosity, without the pressure · Calm Business, Pacing & Daily Sanctuary</div>
 <header class="wrap">
  <nav class="nav" aria-label="Main navigation">
  <a class="logo" href="#home" aria-label="Rythem Hub home">rythem<span>.</span></a>
  <div class="navlinks" id="navlinks">
+      <a href="index.html">⌂ Home</a>
  <a href="#doors">Your Stage</a>
       <a href="#podcast" onclick="openSection('podcast')">Podcast</a>
- <a href="#journal" onclick="openSection('journal')">Weekly Journal</a>
+ <a href="journal.html">Weekly Journal</a>
       <a href="community.html">Community</a>
  <a href="#toolkits" onclick="openSection('toolkits')">Toolkits & Pass</a>
  <a class="nav-cta" href="app.html">Open Rythem App ↗</a>
@@ -152,7 +153,7 @@ button,input,select,textarea{font:inherit}
  <div>
  <div class="eyebrow">From Cloud to Ground · Built for Neurodivergent Minds</div>
  <h1>Big ideas.<br><em>Real life.</em><br>Your rhythm.</h1>
- <p>A calm UK hub bringing together practical funding and pricing tools, thoughtful audio episodes, weekly business intelligence, and a zero shame daily planner.</p>
+ <p>A calm sanctuary built in the UK for neurodivergent minds worldwide, bringing together practical funding and pricing tools, soothing audio episodes, weekly business insights, and a zero shame daily planner.</p>
  <div class="actions">
  <a class="btn dark" href="#doors">Choose your stage ↓</a>
  <a class="btn warm" href="app.html">Launch Rythem App ↗</a>
@@ -170,7 +171,17 @@ button,input,select,textarea{font:inherit}
  <h2 style="font:clamp(2.2rem,4vw,3.4rem)/1.04 var(--serif);letter-spacing:-.04em;margin:8px 0 8px">Where are you right now?</h2>
  <p style="colour:var(--muted);max-width:620px;margin:0">Tap the door that fits your current season. The space below updates to show only the UK tool, podcast episodes, and app workflow built for where you stand today.</p>
 
- <div class="doors-grid" role="tablist" aria-label="Business journey stages">
+ <div style="display:flex;align-items:center;gap:8px;background:#fffdf9;border:1.5px solid #ded5c8;padding:7px 14px;border-radius:999px;font-size:.86rem;width:fit-content;margin-top:12px">
+      <label for="regionSelect" style="font-weight:800;color:#26334a">Region &amp; Currency:</label>
+      <select id="regionSelect" onchange="setHubRegion(this.value)" style="border:none;background:transparent;font-weight:700;color:#26334a;cursor:pointer">
+        <option value="UK">🇬🇧 United Kingdom (£)</option>
+        <option value="US">🇺🇸 United States ($)</option>
+        <option value="CA">🇨🇦 Canada ($)</option>
+        <option value="EU">🌍 Europe &amp; Global (€)</option>
+      </select>
+    </div>
+
+    <div class="doors-grid" role="tablist" aria-label="Business journey stages">
  <button type="button" class="door-btn d1" onclick="selectStage(1)" id="doorBtn1">
  <span class="door-step">● Door 01 · Thinking of Starting</span>
  <h3>Ideas in the clouds, ready for tiny first steps</h3>
@@ -199,16 +210,16 @@ button,input,select,textarea{font:inherit}
  <!-- STAGE 1 CONTENT -->
  <div id="stageContent1" style="display:none">
  <div class="eyebrow">● Door 01 Active · Thinking of Starting</div>
- <h2 style="font:2.2rem/1.1 var(--serif);margin:6px 0">Start gently with UK support & micro steps</h2>
+ <h2 style="font:2.2rem/1.1 var(--serif);margin:6px 0">Start gently with regional support and micro steps</h2>
  <div class="room-grid">
  <div class="tool-panel">
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
  <button type="button" class="btn dark" id="btnD1Ready" style="padding:8px 14px;font-size:.82rem" onclick="switchDoor1Tool('ready')">Am I Ready? Check</button>
- <button type="button" class="btn light" id="btnD1Atw" style="padding:8px 14px;font-size:.82rem" onclick="switchDoor1Tool('atw')">UK Access to Work & Grants</button>
+ <button type="button" class="btn light" id="btnD1Atw" style="padding:8px 14px;font-size:.82rem" onclick="switchDoor1Tool('atw')">Grants &amp; Support Checker</button>
  </div>
 
  <div id="door1ReadyTool">
- <span class="eyebrow">Free UK Founder, Creative, Service & Community Check</span>
+ <span class="eyebrow">Free Founder, Creative, Service and Community Check</span>
  <h3>Am I Ready? Complete Gentle Readiness Check</h3>
  <p style="font-size:.93rem;colour:var(--muted)">Tick everything that applies (you can choose multiple options or pick "Not sure yet"). We will tailor your next steps to your exact stage, without flooding you with admin before you are ready.</p>
 
@@ -289,9 +300,9 @@ button,input,select,textarea{font:inherit}
  </div>
 
  <div id="door1AtwTool" style="display:none">
- <span class="eyebrow">Free Interactive UK Tool</span>
- <h3>UK Access to Work & Grant Eligibility Checker</h3>
- <p style="font-size:.93rem;colour:var(--muted)">Answer three quick questions to see which UK support scheme fits your starting stage.</p>
+ <span class="eyebrow" id="atwEyebrow">Free Interactive UK Tool</span>
+ <h3 id="atwTitle">UK Access to Work and Grant Eligibility Checker</h3>
+ <p id="atwSub" style="font-size:.93rem;color:var(--muted)">Answer three quick questions to see which UK support scheme fits your starting stage.</p>
  <div class="quiz-q">
  <label for="atwCondition">1. Do you have a disability, neurodivergence (ADHD, dyslexia, autism), or long term health condition affecting work?</label>
  <select id="atwCondition">
@@ -300,7 +311,7 @@ button,input,select,textarea{font:inherit}
  </select>
  </div>
  <div class="quiz-q">
- <label for="atwStatus">2. What is your current UK trading status?</label>
+ <label for="atwStatus" id="atwQ2Label">2. What is your current UK trading status?</label>
  <select id="atwStatus">
  <option value="ready">About to register as self employed / sole trader or limited company</option>
  <option value="idea">Still testing an early social impact or community idea</option>
@@ -313,7 +324,7 @@ button,input,select,textarea{font:inherit}
  <option value="seed">A small seed grant and mentoring to test my concept</option>
  </select>
  </div>
- <button type="button" class="btn dark" onclick="runAtwChecker()">Check My UK Options</button>
+ <button type="button" class="btn dark" id="btnCheckGrants" onclick="runAtwChecker()">Check My UK Options</button>
  <div class="tool-result" id="atwResult"></div>
  </div>
  </div>
@@ -354,9 +365,9 @@ button,input,select,textarea{font:inherit}
             </div>
 
             <div id="door2ServiceCalc">
-              <span class="eyebrow">Free Interactive UK Calculator</span>
+              <span class="eyebrow">Free Interactive Rate Calculator</span>
               <h3>Low Energy and Flare Up Freelance Rate Calculator</h3>
-              <p style="font-size:.93rem;color:var(--muted)">Calculate a sustainable UK day rate that protects flare up recovery days and sets aside a 25% UK tax and National Insurance buffer.</p>
+              <p style="font-size:.93rem;color:var(--muted)">Calculate a sustainable UK day rate that protects flare up recovery days and sets aside a 25% tax and reserve buffer.</p>
               <div class="quiz-q">
                 <label for="rateTarget">Target take home income per month (£)</label>
                 <input type="number" id="rateTarget" value="2200" min="500" step="100">
@@ -374,9 +385,9 @@ button,input,select,textarea{font:inherit}
             </div>
 
             <div id="door2ProductCalc" style="display:none">
-              <span class="eyebrow">Free UK Maker and Digital Product Tool</span>
+              <span class="eyebrow">Free Maker and Digital Product Tool</span>
               <h3>Low Energy Product Pricing Calculator</h3>
-              <p style="font-size:.93rem;color:var(--muted)">Price physical crafts, printables, or digital products so every sale covers materials, quiet packing and admin time, UK tax, and flare up recovery.</p>
+              <p style="font-size:.93rem;color:var(--muted)">Price physical crafts, printables, or digital products so every sale covers materials, quiet packing and admin time, tax reserve, and flare up recovery.</p>
               <div class="quiz-q">
                 <label for="prodCost">Direct cost per unit (£, materials, printing, packaging or platform fees)</label>
                 <input type="number" id="prodCost" value="6" min="0" step="0.5">
@@ -394,9 +405,9 @@ button,input,select,textarea{font:inherit}
             </div>
 
             <div id="door2ShipCalc" style="display:none">
-              <span class="eyebrow">UK and Worldwide Postage plus Customs Guide</span>
+              <span class="eyebrow">Domestic and Worldwide Postage plus Customs Guide</span>
               <h3>Calm Delivery and Export Tax Estimator</h3>
-              <p style="font-size:.93rem;color:var(--muted)">Estimate tracked shipping plus packaging and packing time, check UK export tax notes, and jump straight to the top 3 UK worldwide couriers.</p>
+              <p style="font-size:.93rem;color:var(--muted)">Estimate tracked shipping plus packaging and packing time, check export and customs notes, and jump straight to top regional and worldwide couriers.</p>
               <div class="quiz-q">
                 <label for="shipZone">1. Where is the parcel going?</label>
                 <select id="shipZone">
@@ -422,9 +433,9 @@ button,input,select,textarea{font:inherit}
             </div>
 
             <div id="door2MarginCalc" style="display:none">
-              <span class="eyebrow">Free UK Profit and Margin Clarity Tool</span>
+              <span class="eyebrow">Free Profit and Margin Clarity Tool</span>
               <h3>Base Price and Profit Margin Calculator</h3>
-              <p style="font-size:.93rem;color:var(--muted)">Formulate your true base price, check payment fee deductions, see your net profit margin, and calculate your UK tax reserve.</p>
+              <p style="font-size:.93rem;color:var(--muted)">Formulate your true base price, check payment fee deductions, see your net profit margin, and calculate your tax reserve.</p>
               <div class="quiz-q">
                 <label for="mBaseCost">1. Direct base cost per sale (£, materials, packaging, or direct delivery cost)</label>
                 <input type="number" id="mBaseCost" value="8" min="0" step="0.5">
@@ -434,7 +445,7 @@ button,input,select,textarea{font:inherit}
                 <input type="number" id="mSellPrice" value="25" min="1" step="1">
               </div>
               <div class="quiz-q">
-                <label for="mFeePct">3. Payment processor fee (%, e.g. 1.5 for Stripe UK, 2.9 for PayPal, 0 for BACS)</label>
+                <label for="mFeePct" id="mFeeLabel">3. Payment processor fee (%, e.g. 1.5 for Stripe UK, 2.9 for PayPal, 0 for BACS)</label>
                 <input type="number" id="mFeePct" value="1.5" min="0" max="15" step="0.1">
               </div>
               <button type="button" class="btn dark" onclick="runMarginCalc()">Calculate Base Cost and Profit Margin</button>
@@ -473,7 +484,7 @@ button,input,select,textarea{font:inherit}
               <button type="button" class="btn dark" id="btnD3Cap" style="padding:8px 13px;font-size:.82rem" onclick="switchDoor3Tool('cap')">Capacity Check</button>
               <button type="button" class="btn light" id="btnD3Trends" style="padding:8px 13px;font-size:.82rem" onclick="switchDoor3Tool('trends')">Customer Trends and Profit</button>
               <button type="button" class="btn light" id="btnD3HireCalc" style="padding:8px 13px;font-size:.82rem" onclick="switchDoor3Tool('hirecalc')">Can I Afford to Hire?</button>
-              <button type="button" class="btn light" id="btnD3HireGuide" style="padding:8px 13px;font-size:.82rem" onclick="switchDoor3Tool('hireguide')">UK Hiring Guide</button>
+              <button type="button" class="btn light" id="btnD3HireGuide" style="padding:8px 13px;font-size:.82rem" onclick="switchDoor3Tool('hireguide')">Hiring Guide</button>
             </div>
 
             <!-- TAB 1: CAPACITY AUDIT -->
@@ -532,11 +543,11 @@ button,input,select,textarea{font:inherit}
                 </select>
               </div>
               <div class="quiz-q">
-                <label for="trTurnover">3. Approximate UK turnover over the last 12 months:</label>
+                <label for="trTurnover">3. Approximate business revenue over the last 12 months:</label>
                 <select id="trTurnover">
-                  <option value="under70">Under £70,000</option>
-                  <option value="near90">Between £70,000 and £90,000 (approaching UK VAT threshold)</option>
-                  <option value="over90">Over £90,000 (VAT registered)</option>
+                  <option value="under70">Below local VAT or sales tax threshold</option>
+                  <option value="near90">Approaching local VAT or sales tax registration threshold</option>
+                  <option value="over90">Already VAT or sales tax registered</option>
                 </select>
               </div>
               <button type="button" class="btn dark" onclick="runTrendsAudit()">Generate My Profit Adaptation Plan</button>
@@ -557,7 +568,7 @@ button,input,select,textarea{font:inherit}
                 <input type="number" id="hHours" value="5" min="1" max="40" step="1">
               </div>
               <div class="quiz-q">
-                <label for="hRate">3. Expected hourly rate (£, e.g. £28 for a UK freelance VA, or £14 to £18 for PAYE staff)</label>
+                <label for="hRate">3. Expected hourly rate (£, e.g. £28 for a freelance VA, or $18 to $22 for payroll staff)</label>
                 <input type="number" id="hRate" value="28" min="12" step="1">
               </div>
               <div class="quiz-q">
@@ -570,7 +581,7 @@ button,input,select,textarea{font:inherit}
               <div class="quiz-q">
                 <label for="hAtw">5. Is this support needed because of ADHD, dyslexia, autism, or a health condition?</label>
                 <select id="hAtw">
-                  <option value="yes">Yes, I want to factor in UK Access to Work support</option>
+                  <option value="yes">Yes, I want to factor in workplace disability or neurodivergence support</option>
                   <option value="no">No, funding purely from business profit</option>
                 </select>
               </div>
@@ -580,8 +591,8 @@ button,input,select,textarea{font:inherit}
 
             <!-- TAB 4: UK HIRING GUIDE (SELF EMPLOYED VS PAYE) -->
             <div id="door3HireGuideTool" style="display:none">
-              <span class="eyebrow">UK Employment and Delegation Guide</span>
-              <h3>Self Employed Contractor vs PAYE Employee</h3>
+              <span class="eyebrow">Employment and Delegation Guide</span>
+              <h3 id="hireGuideTitle">Self Employed Contractor vs PAYE Employee</h3>
               <p style="font-size:.93rem;color:var(--muted)">Understanding the real UK benefits, responsibilities, and HMRC rules before bringing someone onto your team.</p>
 
               <div class="quiz-q" style="background:#f7e8d8">
@@ -651,66 +662,7 @@ button,input,select,textarea{font:inherit}
     </div>
   </section>
 
-  <section class="wrap section" id="journal">
- <div class="section-head">
- <div>
- <div class="eyebrow">Weekly Editorial Intelligence · Tap or Hover Any Block to Magnify</div>
- <h2>The Rythem Weekly Journal</h2>
- </div>
- <p>One substantial, calm edition each week, translating UK business shifts, policy updates, and practical tools into clear colour blocked reads.</p>
- </div>
-
- <div id="dynamicWeeklyJournal">
- <!-- Default Featured Edition (Automatically prepended by articles.json when weekly bot runs) -->
- <article class="mag-edition">
- <div class="mag-header">
- <span class="week-badge" style="background:#f7e8d8;colour:#98613b">● Dec Week 4 · 2026 · Gentle Beginning</span>
- <span style="font-size:.85rem;colour:var(--muted);font-weight:700">UK Business, Policy & Pacing Brief</span>
- </div>
- <h3 style="font:2rem/1.12 var(--serif);margin:0 0 18px">Preparing Your Solo UK Business for 2027 Without January Panic</h3>
-
- <div class="mag-blocks">
- <div class="mag-block peach" onclick="this.classList.toggle('zoomed')">
- <span class="zoom-hint">Hover / Tap to Zoom</span>
- <span class="eyebrow">01 · UK Policy & Tax Radar</span>
- <h4>What Solo Founders Need on Their Radar</h4>
- <p class="dropcap">As the new calendar year approaches, UK sole traders and micro business owners face a quieter regulatory landscape than headlines suggest, provided you separate genuine deadlines from background noise. Keeping a simple digital log of income and expenses each month prevents end of January scrambling.</p>
- </div>
-
- <div class="mag-block lav" onclick="this.classList.toggle('zoomed')">
- <span class="zoom-hint">Hover / Tap to Zoom</span>
- <span class="eyebrow">02 · Practical Tools & Wisdom</span>
- <h4>External Scaffolding Over Willpower</h4>
- <p>When working with a dyslexic or ADHD mind, relying on memory for tax buffers, client follow ups, and pacing drains creative energy. Pairing a dedicated high interest tax pot with a visual 3 step daily planner removes dozens of micro decisions every morning.</p>
- <p style="margin-top:8px"><a href="app.html"><strong>→ Open the 3 Micro Step Planner in Rythem App</strong></a></p>
- </div>
-
- <div class="mag-block sage" onclick="this.classList.toggle('zoomed')">
- <span class="zoom-hint">Hover / Tap to Zoom</span>
- <span class="eyebrow">03 · Gentle Weekly Checklist</span>
- <h4>Three Calm Moves Before Next Monday</h4>
- <ul class="mag-checklist">
- <li><input type="checkbox"> <span>Set aside 25% of this month's client payments into a separate UK tax buffer space.</span></li>
- <li><input type="checkbox"> <span>Choose one protected 60 minute CEO Hour on next week's calendar with zero client calls.</span></li>
- <li><input type="checkbox"> <span>Move non urgent side ideas out of your head and into your Rythem Wish List.</span></li>
- </ul>
- </div>
-
- <div class="mag-block sky" onclick="this.classList.toggle('zoomed')">
- <span class="zoom-hint">Hover / Tap to Zoom</span>
- <span class="eyebrow">04 · Pause & Reflect</span>
- <h4>A Quiet Year End Reminder</h4>
- <div class="remember-box">
- <strong>Did You Remember?</strong><br>
- If you receive UK Access to Work support for coaching or a Virtual Assistant, keep dated invoices and support logs in one dedicated folder so renewals stay effortless. And remember: resting between seasons is part of the work.
- </div>
- </div>
- </div>
- </article>
- </div>
- </section>
-
- <!-- TOOLKITS, LIFETIME PASS & QUIET EMAIL -->
+<!-- TOOLKITS, LIFETIME PASS & QUIET EMAIL -->
  <section class="wrap section" id="toolkits">
  <div class="section-head">
  <div>
@@ -736,28 +688,28 @@ button,input,select,textarea{font:inherit}
 
  <div class="shop-card featured">
  <span class="eyebrow">★ Most Popular · Founding Rate</span>
- <h3 style="font:1.65rem/1.15 var(--serif);margin:6px 0">Founding Member Bundle</h3>
+ <h3 style="font:1.65rem/1.15 var(--serif);margin:6px 0">Founding Member Annual Pass</h3>
  <div class="price">£39 <span style="font-size:.95rem;font-weight:400;colour:var(--muted)">once (normally £79)</span></div>
- <p style="font-size:.92rem;colour:#4f463e">One calm payment for lifetime access with zero recurring bills.</p>
+ <p style="font-size:.92rem;colour:#4f463e">One gentle annual pass for full access, saving £21 a year.</p>
  <ul>
- <li>Lifetime unlock code for the full Rythem App</li>
+ <li>Full year access to the complete Rythem App</li>
  <li>All 4 Cloud to Ground Starter Toolkits + every future release</li>
- <li>Lifetime access to our quiet members newsletter</li>
+ <li>Members only quiet weekly notes all year</li>
  </ul>
- <a class="btn dark" href="https://payhip.com" target="_blank" rel="noopener noreferrer">Get Founding Bundle (£39) ↗</a>
+ <a class="btn dark" href="https://payhip.com" target="_blank" rel="noopener noreferrer">Get Annual Pass (£39/yr) ↗</a>
  </div>
 
  <div class="shop-card">
- <span class="eyebrow">App Only · One Off</span>
- <h3 style="font:1.65rem/1.15 var(--serif);margin:6px 0">Rythem App Lifetime Pass</h3>
- <div class="price">£19 <span style="font-size:.95rem;font-weight:400;colour:var(--muted)">one off</span></div>
- <p style="font-size:.92rem;colour:var(--muted)">Unlock every tool inside the Rythem App permanently.</p>
+ <span class="eyebrow">App Only · Annual</span>
+ <h3 style="font:1.65rem/1.15 var(--serif);margin:6px 0">Rythem App Annual Pass</h3>
+ <div class="price">£19 <span style="font-size:.95rem;font-weight:400;colour:var(--muted)">/ year</span></div>
+ <p style="font-size:.92rem;colour:var(--muted)">Unlock every tool inside the Rythem App for a full year.</p>
  <ul>
  <li>All 5 colour coded Post it pages</li>
  <li>4 Projects + CEO Hour ✦ calendar borders & trends</li>
  <li>Full Flow Mode timers & printable Weekly Record</li>
  </ul>
- <a class="btn light" href="https://payhip.com" target="_blank" rel="noopener noreferrer">Unlock App Lifetime Pass ↗</a>
+ <a class="btn light" href="https://payhip.com" target="_blank" rel="noopener noreferrer">Get App Pass (£19/yr) ↗</a>
  </div>
  </div>
 
@@ -765,7 +717,7 @@ button,input,select,textarea{font:inherit}
  <div>
  <div class="eyebrow">The Quiet Weekly Note</div>
  <h3 style="font:1.7rem/1.15 var(--serif);margin:4px 0">Prefer one gentle email a week?</h3>
- <p style="margin:0;colour:#425447;max-width:580px">Receive our weekly UK business brief, reflection prompt, and new podcast alerts straight to your inbox, zero noise.</p>
+ <p style="margin:0;colour:#425447;max-width:580px">Receive our weekly business brief, reflection prompt, and new podcast alerts straight to your inbox, zero noise.</p>
  </div>
  <a class="btn dark" href="https://buttondown.com/rythemhub" target="_blank" rel="noopener noreferrer">Join the Quiet Email ↗</a>
  </div>
@@ -776,12 +728,12 @@ button,input,select,textarea{font:inherit}
  <div class="wrap footer-inner">
  <div>
  <a class="logo" href="#home">rythem<span style="colour:#ed9a52">.</span></a>
- <p>Big ideas. Real life. Your rhythm.<br>A calm UK hub for neurodivergent founders, creatives, and thoughtful builders.</p>
+ <p>Big ideas. Real life. Your rhythm.<br>A calm hub built in the UK for neurodivergent founders, creatives, and thoughtful builders.</p>
  <small>© <span id="year"></span> Rythem Hub · Built to grow thoughtfully.</small>
  </div>
  <div class="footlinks">
  <a href="#doors">Your Stage</a>
- <a href="#journal" onclick="openSection('journal')">Weekly Journal</a>
+ <a href="journal.html">Weekly Journal</a>
       <a href="community.html">Community</a>
  <a href="#toolkits" onclick="openSection('toolkits')">Toolkits & Pass</a>
  <a href="app.html">Rythem App</a>
@@ -798,21 +750,140 @@ if (menu && nav) {
   });
 }
 
-let currentOpenStage = null;
+window.currentOpenStage = null;
+window.hubRegion = 'UK';
+window.hubSym = '£';
+function setHubRegion(reg) {
+  window.hubRegion = reg;
+  window.hubSym = (reg === 'US' || reg === 'CA') ? '$' : (reg === 'EU' ? '€' : '£');
+
+  document.querySelectorAll('label').forEach(lbl => {
+    lbl.innerHTML = lbl.innerHTML.replace(/\([£$€]/g, '(' + window.hubSym).replace(/\([£$€]\)/g, '(' + window.hubSym + ')');
+  });
+
+  const atwTitle = document.getElementById('atwTitle');
+  const atwTab = document.getElementById('btnD1Atw');
+  const atwEye = document.getElementById('atwEyebrow');
+  const atwQ2 = document.getElementById('atwQ2Label');
+  const gBtn = document.getElementById('btnCheckGrants');
+  const atwLbl = document.getElementById('rAtwLabel');
+
+  if (atwTitle) {
+    atwTitle.textContent = reg === 'CA'
+      ? 'Canada Disability and Startup Grant Checker'
+      : reg === 'US'
+        ? 'US Vocational and Startup Grant Checker'
+        : reg === 'EU'
+          ? 'Europe and Global Disability and Startup Grant Checker'
+          : 'UK Access to Work and Grant Eligibility Checker';
+  }
+  if (atwTab) atwTab.textContent = reg === 'UK' ? 'UK Access to Work & Grants' : 'Grants & Support Checker';
+  const atwSub = document.getElementById('atwSub');
+  if (atwSub) atwSub.textContent = reg === 'UK' ? 'Answer three quick questions to see which UK support scheme fits your starting stage.' : 'Answer three quick questions to see which regional support or grant scheme fits your starting stage.';
+  if (atwEye) atwEye.textContent = reg === 'UK' ? 'Free Interactive UK Tool' : 'Free Grant and Support Tool';
+  if (atwQ2) atwQ2.textContent = reg === 'UK' ? '2. What is your current UK trading status?' : '2. What is your current business or project stage?';
+  if (gBtn) gBtn.textContent = reg === 'UK' ? 'Check My UK Options' : 'Check My Regional Options';
+  if (atwLbl) {
+    atwLbl.textContent = reg === 'CA'
+      ? 'I want to check Canadian disability and startup grants'
+      : reg === 'US'
+        ? 'I want to check US vocational rehabilitation and startup grants'
+        : reg === 'EU'
+          ? 'I want to check European or national disability self employment support'
+          : 'I want to check UK Access to Work funding for coaching or a Virtual Assistant';
+  }
+
+  const rInc = document.getElementById('rIncome');
+  if (rInc && rInc.options.length >= 3) {
+    if (reg === 'US') {
+      rInc.options[1].text = 'Under $400 net self employment income so far';
+      rInc.options[2].text = 'Over $400 net self employment income (IRS Schedule C threshold)';
+    } else if (reg === 'CA') {
+      rInc.options[1].text = 'Under $30,000 revenue so far';
+      rInc.options[2].text = 'Over $30,000 revenue (CRA GST/HST threshold)';
+    } else if (reg === 'EU') {
+      rInc.options[1].text = 'Just starting out or below local tax threshold';
+      rInc.options[2].text = 'Earning regularly and ready for sole trader registration';
+    } else {
+      rInc.options[1].text = 'Under £1,000 gross income so far (UK Trading Allowance)';
+      rInc.options[2].text = 'Over £1,000 gross income (HMRC Self Assessment threshold)';
+    }
+  }
+
+  const mFee = document.getElementById('mFeeLabel');
+  if (mFee) {
+    mFee.textContent = reg === 'UK'
+      ? '3. Payment processor fee (%, e.g. 1.5 for Stripe UK, 2.9 for PayPal, 0 for BACS)'
+      : '3. Payment processor fee (%, e.g. 2.9 for Stripe or PayPal, 0 for bank transfer)';
+  }
+
+  const shipBtn = document.getElementById('btnCalcShip');
+  if (shipBtn) {
+    shipBtn.style.display = (reg === 'EU') ? 'none' : 'inline-flex';
+    const shipBox = document.getElementById('door2ShipCalc');
+    if (reg === 'EU' && shipBox && shipBox.style.display === 'block') switchDoor2Calc('service');
+  }
+
+  const hgTab = document.getElementById('btnD3HireGuide');
+  const hgBox = document.getElementById('door3HireGuideTool');
+  if (hgTab) hgTab.textContent = reg === 'UK' ? 'UK Hiring Guide' : 'Hiring Guide';
+  if (hgBox) {
+    if (!window.ukHireHtml) window.ukHireHtml = hgBox.innerHTML;
+    if (reg === 'UK') {
+      hgBox.innerHTML = window.ukHireHtml;
+    } else {
+      const isUS = reg === 'US', isCA = reg === 'CA';
+      const eye = isUS ? 'US Employment and Delegation Guide' : isCA ? 'Canada Employment and Delegation Guide' : 'Global Employment and Delegation Guide';
+      const title = isUS ? '1099 Independent Contractor vs W-2 Employee' : isCA ? 'Independent Contractor vs Payroll Employee (Canada)' : 'Freelance Contractor vs Payroll Employee';
+      const optA = isUS ? 'Independent contractors invoice you, pay self employment tax, and control their own hours and tools. Misclassifying a regular worker as 1099 risks IRS penalties.' : isCA ? 'Self employed contractors invoice you with no CPP or EI deductions, provided they control their own schedule and tools under CRA worker status rules.' : 'Freelance contractors invoice for agreed deliverables with no payroll tax or statutory leave, provided they control how and when they work.';
+      const optB = isUS ? 'Hiring a W-2 employee gives full schedule control, but requires an EIN, payroll tax withholding, Workers Compensation insurance, and state labour compliance.' : isCA ? 'Hiring a payroll employee requires a CRA payroll account, CPP and EI deductions, vacation pay, and provincial workplace insurance.' : 'Hiring payroll staff gives dedicated hours, but requires local employer registration, payroll taxes, paid leave, and mandatory employer insurance.';
+      const govLink = isUS
+        ? '<a href="https://irs.gov" target="_blank" rel="noopener noreferrer"><strong>IRS Worker Classification Guide ↗</strong></a>'
+        : isCA
+          ? '<a href="https://canada.ca" target="_blank" rel="noopener noreferrer"><strong>CRA Employee or Self Employed Guide ↗</strong></a>'
+          : '<a href="https://europa.eu" target="_blank" rel="noopener noreferrer"><strong>Your Europe Employing Staff Guide ↗</strong></a>';
+      const promptText = `I run a small business in [INSERT YOUR COUNTRY OR STATE] and want to hire a part time [INSERT ROLE e.g. Virtual Assistant] for [INSERT HOURS] hours a week. Based on current official government rules in my location, what is the legal difference between hiring them as an independent contractor versus a payroll employee, and what registrations, taxes, or insurance do I need?`;
+      hgBox.innerHTML = `<span class="eyebrow">${eye}</span><h3>${title}</h3><div class="quiz-q" style="background:#f7e8d8"><strong>Option A: Freelance Contractor / Virtual Assistant</strong><p style="margin:6px 0 0;font-size:.9rem">${optA}</p></div><div class="quiz-q" style="background:#eee7f5"><strong>Option B: Payroll Employee</strong><p style="margin:6px 0 0;font-size:.9rem">${optB}</p></div><div class="quiz-q" style="background:#e7efe7"><strong>Gentle CEO Checklist and Official Guidance:</strong><ul style="margin:6px 0 0;padding-left:18px;font-size:.9rem;display:grid;gap:5px"><li>Record 3 short screen share videos of your routine tasks first, and start with a 30 day paid trial project on clear deliverables.</li><li>Check official government rules before signing contracts: ${govLink}.</li></ul></div><div class="quiz-q" style="background:#e6f2fa"><strong>Copyable AI or Google Research Prompt:</strong><p id="hireAiPrompt" style="margin:6px 0 8px;font-size:.86rem;background:#fffdf9;padding:10px 12px;border-radius:10px;border:1px solid #cfc4b6">${promptText}</p><button type="button" class="btn dark" style="padding:7px 14px;font-size:.82rem" onclick="navigator.clipboard.writeText(document.getElementById('hireAiPrompt').textContent);this.textContent='Copied ✓'">Copy Prompt to Ask AI or Google</button></div>`;
+    }
+  }
+
+  // Re-render any already-visible calculator or quiz results immediately without needing a page refresh
+  const visibleRecompute = [
+    ['readyResult', 'runReadyAudit'],
+    ['atwResult', 'runAtwChecker'],
+    ['rateResult', 'runRateCalc'],
+    ['prodResult', 'runProductCalc'],
+    ['shipResult', 'runShipCalc'],
+    ['marginResult', 'runMarginCalc'],
+    ['trendsResult', 'runTrendsAudit'],
+    ['hireCalcResult', 'runHireCalc']
+  ];
+  visibleRecompute.forEach(([resId, fnName]) => {
+    const el = document.getElementById(resId);
+    if (el && el.style.display === 'block' && typeof window[fnName] === 'function') {
+      window[fnName]();
+    }
+  });
+}
+
+window.currentOpenStage = null;
 function selectStage(num) {
   const room = document.getElementById('stageRoom');
-  if (currentOpenStage === num) {
-    currentOpenStage = null;
+  if (window.currentOpenStage === num) {
+    window.currentOpenStage = null;
     [1, 2, 3].forEach(n => {
       const btn = document.getElementById('doorBtn' + n);
       const panel = document.getElementById('stageContent' + n);
       if (btn) btn.classList.remove('active');
       if (panel) panel.style.display = 'none';
     });
-    if (room) { room.classList.remove('is-open'); room.style.display = 'none'; }
+    if (room) {
+      room.classList.remove('is-open');
+      room.style.display = 'none';
+    }
     return;
   }
-  currentOpenStage = num;
+  window.currentOpenStage = num;
   if (room) {
     room.className = 'stage-room room-' + num + ' is-open';
     room.style.display = 'block';
@@ -988,16 +1059,35 @@ function runReadyAudit() {
 function runAtwChecker() {
   const cond = document.getElementById('atwCondition').value;
   const status = document.getElementById('atwStatus').value;
+  const need = document.getElementById('atwNeed').value;
+  const reg = window.hubRegion || 'UK';
   const out = document.getElementById('atwResult');
   let html = '';
-  if (cond === 'yes') {
-    html = '<strong>Strong Match: UK Access to Work</strong><br>Because you have a disability, neurodivergence, or health condition affecting work, you can apply to <a href="https://www.gov.uk" target="_blank" rel="noopener noreferrer"><strong>Access to Work (GOV.UK) ↗</strong></a> for a grant covering a Virtual Assistant, ADHD/dyslexia coaching, or assistive software—with no repayment required.';
-  } else if (status === 'idea') {
-    html = '<strong>Strong Match: UnLtd & Hatch Enterprise</strong><br>Explore <a href="https://unltd.org.uk" target="_blank" rel="noopener noreferrer"><strong>UnLtd ↗</strong></a> (awards for UK social entrepreneurs) and <a href="https://hatchenterprise.org" target="_blank" rel="noopener noreferrer"><strong>Hatch Enterprise ↗</strong></a> for seed funding and mentoring.';
+
+  if (reg === 'US') {
+    if (cond === 'yes') {
+      html = '<strong>Strong Match: State Vocational Rehabilitation and Assistive Tech Grants</strong><br>In the US, self employed founders with ADHD, dyslexia, autism, or chronic health conditions can apply to their <strong>State Vocational Rehabilitation (VR) agency</strong> for coaching, assistive software, and self employment startup support (in Canada, check the <strong>Opportunities Fund for Persons with Disabilities</strong>).';
+    } else if (status === 'idea' || need === 'seed') {
+      html = '<strong>Strong Match: SBA Microloans, SCORE and Small Business Grants</strong><br>Explore <strong>SCORE</strong> (free 1 to 1 business mentoring), <strong>SBA Microloans</strong>, and regional Small Business Development Centers (SBDCs) for seed guidance.';
+    } else {
+      html = '<strong>Strong Match: Local SBDC and Community Development Financial Institutions (CDFIs)</strong><br>Check your state SBDC or local CDFI for low barrier startup support and small business workshops.';
+    }
+  } else if (reg === 'EU') {
+    if (cond === 'yes') {
+      html = '<strong>Strong Match: National Disability Self Employment and Assistive Tech Schemes</strong><br>Many European and international employment ministries offer workplace adaptation grants, coaching subsidies, and assistive technology funding for self employed founders with disabilities or neurodivergence.';
+    } else {
+      html = '<strong>Strong Match: EU Microfinance and National Startup Hubs</strong><br>Explore national enterprise agencies, local chamber startup grants, and European microfinance programmes for early stage seed support.';
+    }
   } else {
-    html = '<strong>Strong Match: British Business Bank Start Up Loans & Local Growth Hubs</strong><br>Check your local UK Council Growth Hub for free startup workshops and small regional micro-grants before taking on debt.';
+    if (cond === 'yes') {
+      html = '<strong>Strong Match: UK Access to Work</strong><br>Because you have a disability, neurodivergence, or health condition affecting work, you can apply to <a href="https://www.gov.uk" target="_blank" rel="noopener noreferrer"><strong>GOV.UK Access to Work ↗</strong></a> for a grant covering a Virtual Assistant, ADHD or dyslexia coaching, or assistive software, with no repayment required.';
+    } else if (status === 'idea' || need === 'seed') {
+      html = '<strong>Strong Match: UnLtd and Hatch Enterprise</strong><br>Explore <a href="https://unltd.org.uk" target="_blank" rel="noopener noreferrer"><strong>UnLtd ↗</strong></a> (awards for UK social entrepreneurs) and <a href="https://hatchenterprise.org" target="_blank" rel="noopener noreferrer"><strong>Hatch Enterprise ↗</strong></a> for seed funding and mentoring.';
+    } else {
+      html = '<strong>Strong Match: British Business Bank Start Up Loans and Local Growth Hubs</strong><br>Check your local UK Council Growth Hub for free startup workshops and small regional micro grants before taking on debt.';
+    }
   }
-  html += '<br><br><em>While waiting for approval:</em> Open <a href="app.html"><strong>Rythem App</strong></a> and list your first 3 micro-steps.';
+  html += '<br><br><em>While waiting for approval:</em> Open <a href="app.html"><strong>Rythem App</strong></a> and list your first 3 micro steps.';
   out.innerHTML = html;
   out.style.display = 'block';
 }
@@ -1029,7 +1119,7 @@ function runMarginCalc() {
       ? 'Moderate margin. Works well for digital or low effort items, though higher volume is needed for physical goods.'
       : 'Tight margin. Consider raising your selling price or creating a multi item bundle so flare up days do not erode your earnings.';
   const out = document.getElementById('marginResult');
-  out.innerHTML = `<strong>Profit Margin: ${marginPct}% (£${netProfit.toFixed(2)} profit per sale)</strong><br>• <strong>True Base Cost:</strong> £${trueBase.toFixed(2)} (£${base.toFixed(2)} base plus £${feeCost.toFixed(2)} payment fee)<br>• <strong>UK Tax Pot (25% of profit):</strong> £${taxPot.toFixed(2)} · <strong>Your Take Home:</strong> £${takeHome.toFixed(2)}<br>• <strong>Pacing Check:</strong> ${healthNote}`;
+  out.innerHTML = `<strong>Profit Margin: ${marginPct}% (${window.hubSym}${netProfit.toFixed(2)} profit per sale)</strong><br>• <strong>True Base Cost:</strong> ${window.hubSym}${trueBase.toFixed(2)} (${window.hubSym}${base.toFixed(2)} base plus ${window.hubSym}${feeCost.toFixed(2)} payment fee)<br>• <strong>Tax Reserve Pot (25% of profit):</strong> ${window.hubSym}${taxPot.toFixed(2)} · <strong>Your Take Home:</strong> ${window.hubSym}${takeHome.toFixed(2)}<br>• <strong>Pacing Check:</strong> ${healthNote}`;
   out.style.display = 'block';
 }
 
@@ -1042,7 +1132,7 @@ function runProductCalc() {
   const sustainable = Math.ceil(breakEven * 1.45);
   const bundlePrice = Math.ceil(sustainable * 1.75);
   const out = document.getElementById('prodResult');
-  out.innerHTML = `<strong>Sustainable Retail Price: £${sustainable}</strong><br>• <strong>Minimum Break Even:</strong> £${breakEven.toFixed(2)} (materials + ${mins} mins creative time)<br>• <strong>Built In Cushion:</strong> Adds a 20% low energy recovery margin + 25% UK tax & platform buffer.<br>• <strong>2 Item Bundle Idea:</strong> £${bundlePrice} (protects your energy by doubling order value without doubling admin).`;
+  out.innerHTML = `<strong>Sustainable Retail Price: ${window.hubSym}${sustainable}</strong><br>• <strong>Minimum Break Even:</strong> ${window.hubSym}${breakEven.toFixed(2)} (materials + ${mins} mins creative time)<br>• <strong>Built In Cushion:</strong> Adds a 20% low energy recovery margin + 25% UK tax & platform buffer.<br>• <strong>2 Item Bundle Idea:</strong> ${window.hubSym}${bundlePrice} (protects your energy by doubling order value without doubling admin).`;
   out.style.display = 'block';
 }
 
@@ -1078,7 +1168,7 @@ function runRateCalc() {
   const billableDays = workingWeeks * days;
   const dayRate = Math.ceil(annualGross / billableDays);
   const out = document.getElementById('rateResult');
-  out.innerHTML = `<strong>Your Sustainable UK Minimum Day Rate: £${dayRate}/day</strong><br>This covers £${target.toLocaleString()}/month take home pay, sets aside a <strong>25% UK tax & NI buffer</strong>, and protects <strong>${restWeeks} flare up & rest weeks</strong> each year across ${days} good energy days per week.`;
+  out.innerHTML = `<strong>Your Sustainable Minimum Day Rate: ${window.hubSym}${dayRate}/day</strong><br>This covers ${window.hubSym}${target.toLocaleString()}/month take home pay, sets aside a <strong>25% UK tax & NI buffer</strong>, and protects <strong>${restWeeks} flare up & rest weeks</strong> each year across ${days} good energy days per week.`;
   out.style.display = 'block';
 }
 
@@ -1100,7 +1190,7 @@ function runTrendsAudit() {
   const moves = [];
 
   if (patterns.includes('repeatq')) {
-    moves.push('<strong>Package Repeated Questions Into a Paid Guide:</strong> Turn the questions people ask most into a £12 to £29 downloadable workbook or mini workshop on Payhip so customers get instant clarity without draining your inbox.');
+    moves.push(`<strong>Package Repeated Questions Into a Paid Guide:</strong> Turn the questions people ask most into a ${window.hubSym || '£'}12 to ${window.hubSym || '£'}29 downloadable workbook or mini workshop on Payhip so customers get instant clarity without draining your inbox.`);
   }
   if (patterns.includes('repeatbuy')) {
     moves.push('<strong>Create a Calm Continuity Option:</strong> Offer past clients a gentle quarterly check in, subscription refill, or tiered membership so revenue repeats without constant new marketing.');
@@ -1122,9 +1212,16 @@ function runTrendsAudit() {
   }
 
   if (turnover === 'near90') {
-    moves.push('<strong>UK VAT Threshold Watch (£90,000):</strong> You are approaching HMRC’s £90,000 rolling 12 month VAT registration threshold. Review whether raising prices or keeping a calmer ceiling fits your energy best.');
+    const vatNote = window.hubRegion === 'US'
+      ? '<strong>Sales Tax &amp; Quarterly Estimated Tax Watch:</strong> As revenue grows, review multi state sales tax nexus rules and set aside 25% to 30% for IRS quarterly estimated payments.'
+      : window.hubRegion === 'CA'
+        ? '<strong>Canada GST/HST Threshold Watch ($30,000):</strong> Once revenue passes $30,000 over four consecutive calendar quarters, register for a CRA GST/HST account.'
+        : window.hubRegion === 'EU'
+          ? '<strong>EU VAT Threshold Watch:</strong> Monitor your national small business VAT exemption limit and cross border EU OSS rules as revenue scales.'
+          : '<strong>UK VAT Threshold Watch (£90,000):</strong> You are approaching HMRC’s £90,000 rolling 12 month VAT registration threshold. Review whether raising prices or keeping a calmer ceiling fits your energy best.';
+    moves.push(vatNote);
   } else if (turnover === 'over90') {
-    moves.push('<strong>VAT Registered Rhythm:</strong> Keep quarterly Making Tax Digital submissions smooth by reconciling receipts once a month.');
+    moves.push('<strong>Tax Filing Rhythm:</strong> Keep quarterly tax submissions calm by reconciling receipts and invoices once a month.');
   }
 
   const out = document.getElementById('trendsResult');
@@ -1138,23 +1235,33 @@ function runHireCalc() {
   const rate = Number(document.getElementById('hRate').value) || 28;
   const route = document.getElementById('hType').value;
   const atw = document.getElementById('hAtw').value;
+  const reg = window.hubRegion || 'UK';
+  const sym = window.hubSym || '£';
 
   const baseMonthly = hours * rate * 4.33;
   const totalMonthly = route === 'paye' ? baseMonthly * 1.18 : baseMonthly;
   const runwayNeeded = totalMonthly * 3;
   const remaining = profit - totalMonthly;
+  const onCostLabel = reg === 'US' ? ' (including ~18% payroll taxes and benefits)' : reg === 'CA' ? ' (including ~18% CPP, EI and vacation pay)' : reg === 'EU' ? ' (including ~18% employer social contributions)' : ' (including ~18% Employer NI, pension and holiday allowance)';
 
   let verdict = '';
   if (remaining >= 250) {
-    verdict = `<strong>Green Light: Comfortably Affordable</strong><br>Estimated monthly support cost is <strong>£${totalMonthly.toFixed(0)}/month</strong>${route === 'paye' ? ' (including ~18% Employer NI, pension and holiday allowance)' : ' (invoiced by contractor)'}, leaving <strong>£${remaining.toFixed(0)}/month</strong> profit buffer. Aim to hold <strong>£${runwayNeeded.toFixed(0)}</strong> (3 months support) in reserve before starting.`;
+    verdict = `<strong>Green Light: Comfortably Affordable</strong><br>Estimated monthly support cost is <strong>${sym}${totalMonthly.toFixed(0)}/month</strong>${route === 'paye' ? onCostLabel : ' (invoiced by contractor)'}, leaving <strong>${sym}${remaining.toFixed(0)}/month</strong> profit buffer. Aim to hold <strong>${sym}${runwayNeeded.toFixed(0)}</strong> (3 months support) in reserve before starting.`;
   } else if (remaining >= 0) {
-    verdict = `<strong>Amber Light: Start With Smaller Hours</strong><br>At £${totalMonthly.toFixed(0)}/month, your margin is tight. Try starting with <strong>${Math.max(2, Math.floor(hours / 2))} hours per week</strong> on a self employed basis first until monthly profit grows.`;
+    verdict = `<strong>Amber Light: Start With Smaller Hours</strong><br>At ${sym}${totalMonthly.toFixed(0)}/month, your margin is tight. Try starting with <strong>${Math.max(2, Math.floor(hours / 2))} hours per week</strong> on a freelance basis first until monthly profit grows.`;
   } else {
-    verdict = `<strong>Pause Before Hiring From Profit</strong><br>Estimated support (£${totalMonthly.toFixed(0)}/month) exceeds your current monthly profit buffer (£${profit}/month). Focus on streamlining offers or raising prices in Door 02 first.`;
+    verdict = `<strong>Pause Before Hiring From Profit</strong><br>Estimated support (${sym}${totalMonthly.toFixed(0)}/month) exceeds your current monthly profit buffer (${sym}${profit}/month). Focus on streamlining offers or raising prices in Door 02 first.`;
   }
 
   if (atw === 'yes') {
-    verdict += `<br><br><strong>UK Access to Work Note:</strong> If this Virtual Assistant or support worker helps manage ADHD, dyslexia, autism, or a health condition at work, <a href="https://www.gov.uk" target="_blank" rel="noopener noreferrer"><strong>GOV.UK Access to Work ↗</strong></a> may fund a significant share of those support hours directly.`;
+    const grantNote = reg === 'US'
+      ? '<br><br><strong>US Vocational Support Note:</strong> If support hours help manage ADHD, dyslexia, autism, or a health condition at work, check your <strong>State Vocational Rehabilitation (VR)</strong> agency for workplace accommodation funding.'
+      : reg === 'CA'
+        ? '<br><br><strong>Canada Disability Support Note:</strong> Check the federal <strong>Opportunities Fund for Persons with Disabilities</strong> or provincial workplace accommodation grants for support funding.'
+        : reg === 'EU'
+          ? '<br><br><strong>Workplace Adaptation Note:</strong> Check your national employment or disability agency for workplace assistant and assistive tech subsidies.'
+          : '<br><br><strong>UK Access to Work Note:</strong> If this Virtual Assistant or support worker helps manage ADHD, dyslexia, autism, or a health condition at work, <a href="https://www.gov.uk" target="_blank" rel="noopener noreferrer"><strong>GOV.UK Access to Work ↗</strong></a> may fund a significant share of those support hours directly.';
+    verdict += grantNote;
   }
 
   const out = document.getElementById('hireCalcResult');
@@ -1191,7 +1298,7 @@ fetch('articles.json')
         <article class="mag-edition">
           <div class="mag-header">
             <span class="week-badge" style="background:${item.bg || '#f7e8d8'};colour:${item.accent || '#98613b'}">${item.stamp} · ${item.label || 'Weekly Edition'}</span>
-            <span style="font-size:.85rem;colour:var(--muted);font-weight:700">UK Business, Policy & Pacing Brief</span>
+            <span style="font-size:.85rem;colour:var(--muted);font-weight:700">Business, Policy and Pacing Brief</span>
           </div>
           <h3 style="font:2rem/1.12 var(--serif);margin:0 0 18px">${item.title}</h3>
           <div class="mag-blocks">
@@ -1231,6 +1338,28 @@ fetch('articles.json')
   .catch(() => {});
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+document.addEventListener('change', function(e) {
+  if (e.target && e.target.id === 'regionSelect') {
+    if (typeof setHubRegion === 'function') setHubRegion(e.target.value);
+    [
+      ['readyResult', 'runReadyAudit'],
+      ['atwResult', 'runAtwChecker'],
+      ['rateResult', 'runRateCalc'],
+      ['prodResult', 'runProductCalc'],
+      ['shipResult', 'runShipCalc'],
+      ['marginResult', 'runMarginCalc'],
+      ['trendsResult', 'runTrendsAudit'],
+      ['hireCalcResult', 'runHireCalc']
+    ].forEach(function(pair) {
+      var el = document.getElementById(pair[0]);
+      if (el && el.style.display === 'block' && typeof window[pair[1]] === 'function') {
+        window[pair[1]]();
+      }
+    });
+  }
+});
+
 </script>
 </body>
 </html>
